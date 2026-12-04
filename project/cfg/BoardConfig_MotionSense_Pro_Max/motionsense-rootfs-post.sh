@@ -15,3 +15,6 @@ rm -fv "$R"/lib/udev/rules.d/61-usbdevice.rules "$R"/usr/bin/usbdevice
 
 # usb0 has a fixed address (ms-net); dhcpcd would add a link-local one.
 grep -qx 'denyinterfaces usb0' "$R/etc/dhcpcd.conf" || echo 'denyinterfaces usb0' >> "$R/etc/dhcpcd.conf"
+
+# hardware-test branch only: wlan0 belongs to S41wifi.
+grep -qx 'denyinterfaces wlan0' "$R/etc/dhcpcd.conf" || echo 'denyinterfaces wlan0' >> "$R/etc/dhcpcd.conf"
