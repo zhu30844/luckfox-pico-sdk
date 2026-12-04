@@ -1,13 +1,32 @@
 #!/bin/sh
 # Wifi on an LF-WIFI(A) card (RTL8723BS, SDIO) in the Pro Max card slot.
 # Without the card nothing happens, so an SD card in that slot works as before.
-# Joins a network only when /userdata/wifi/wpa_supplicant.conf exists.
+# /userdata/wifi/ap.conf: hotspot at 192.168.4.1, handing out addresses.
+# /userdata/wifi/wpa_supplicant.conf: joins that network over DHCP.
+# Neither: the driver is loaded and wlan0 is up, nothing more.
 
 KO=/oem/usr/ko
-CONF=/userdata/wifi/wpa_supplicant.conf
+DIR=/userdata/wifi
 IF=wlan0
+RUN=/var/run
+AP_ADDR=192.168.4.1
 
 card() { grep -qs "SDIO_ID=024C:B723" /sys/bus/sdio/devices/*/uevent; }
+
+hand_out() {   # as ms-net does for usb0
+    cat > $RUN/udhcpd-$IF.conf <<EOF
+interface $IF
+start 192.168.4.100
+end 192.168.4.109
+max_leases 10
+option subnet 255.255.255.0
+option lease 600
+lease_file $RUN/udhcpd-$IF.leases
+EOF
+    : > $RUN/udhcpd-$IF.leases
+    udhcpd -f -S $RUN/udhcpd-$IF.conf > /dev/null 2>&1 &
+    echo $! > $RUN/udhcpd.$IF.pid
+}
 
 case "$1" in
     start)
@@ -18,17 +37,24 @@ case "$1" in
         i=0
         while [ ! -e /sys/class/net/$IF ] && [ $i -lt 5 ]; do sleep 1; i=$((i + 1)); done
         ifconfig $IF up || exit 1
-        [ -f "$CONF" ] || { logger -t S41wifi "card found, no $CONF"; exit 0; }
-        mkdir -p /var/run/wpa_supplicant
-        wpa_supplicant -B -i $IF -c "$CONF" -P /var/run/wpa_supplicant.$IF.pid
-        udhcpc -b -i $IF -p /var/run/udhcpc.$IF.pid -x hostname:"$(hostname)" >/dev/null
+        mkdir -p $RUN/wpa_supplicant
+        if [ -f $DIR/ap.conf ]; then
+            ifconfig $IF $AP_ADDR netmask 255.255.255.0
+            wpa_supplicant -B -i $IF -c $DIR/ap.conf -P $RUN/wpa_supplicant.$IF.pid
+            hand_out
+        elif [ -f $DIR/wpa_supplicant.conf ]; then
+            wpa_supplicant -B -i $IF -c $DIR/wpa_supplicant.conf -P $RUN/wpa_supplicant.$IF.pid
+            udhcpc -b -i $IF -p $RUN/udhcpc.$IF.pid -x hostname:"$(hostname)" >/dev/null
+        else
+            logger -t S41wifi "card found, no ap.conf or wpa_supplicant.conf in $DIR"
+        fi
         ;;
     stop)
-        for p in udhcpc wpa_supplicant; do
-            [ -f /var/run/$p.$IF.pid ] && kill "$(cat /var/run/$p.$IF.pid)" 2>/dev/null
-            rm -f /var/run/$p.$IF.pid
+        for p in udhcpd udhcpc wpa_supplicant; do
+            [ -f $RUN/$p.$IF.pid ] && kill "$(cat $RUN/$p.$IF.pid)" 2>/dev/null
+            rm -f $RUN/$p.$IF.pid
         done
-        ifconfig $IF down 2>/dev/null
+        ifconfig $IF 0.0.0.0 down 2>/dev/null
         ;;
     restart)
         $0 stop; sleep 1; $0 start
