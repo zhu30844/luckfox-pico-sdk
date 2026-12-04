@@ -2,6 +2,7 @@
 # Wifi on an LF-WIFI(A) card (RTL8723BS, SDIO) in the Pro Max card slot.
 # Without the card nothing happens, so an SD card in that slot works as before.
 # /userdata/wifi/ap.conf: hotspot at 192.168.4.1, handing out addresses.
+#   Its network block needs wps_disabled=1: with WPS in the beacon r8723bs sends no beacons.
 # /userdata/wifi/wpa_supplicant.conf: joins that network over DHCP.
 # Neither: the driver is loaded and wlan0 is up, nothing more.
 
