@@ -77,7 +77,8 @@ export RK_RECOVERY_LUNCH_SCRIPT=motionsense-recovery.sh
 # Everything below is off: this is a product image, not an evaluation one.
 export RK_ENABLE_ROCKCHIP_TEST=n
 
-# No onboard wifi on the Pro Max, and no SDIO module in this design.
+# Off: it builds out-of-tree wifi drivers. An RTL8723BS card in the Pro Max slot uses the
+# kernel's own r8723bs module, loaded by S41wifi from overlay-motionsense (hardware-test branch).
 export RK_ENABLE_WIFI=n
 
 # rockchip sample programs (media/samples)

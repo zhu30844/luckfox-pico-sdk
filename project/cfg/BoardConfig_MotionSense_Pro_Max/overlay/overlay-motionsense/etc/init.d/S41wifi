@@ -1,0 +1,40 @@
+#!/bin/sh
+# Wifi on an LF-WIFI(A) card (RTL8723BS, SDIO) in the Pro Max card slot.
+# Without the card nothing happens, so an SD card in that slot works as before.
+# Joins a network only when /userdata/wifi/wpa_supplicant.conf exists.
+
+KO=/oem/usr/ko
+CONF=/userdata/wifi/wpa_supplicant.conf
+IF=wlan0
+
+card() { grep -qs "SDIO_ID=024C:B723" /sys/bus/sdio/devices/*/uevent; }
+
+case "$1" in
+    start)
+        card || exit 0
+        for m in libarc4 cfg80211 mac80211 r8723bs; do
+            insmod "$KO/$m.ko" 2>/dev/null
+        done
+        i=0
+        while [ ! -e /sys/class/net/$IF ] && [ $i -lt 5 ]; do sleep 1; i=$((i + 1)); done
+        ifconfig $IF up || exit 1
+        [ -f "$CONF" ] || { logger -t S41wifi "card found, no $CONF"; exit 0; }
+        mkdir -p /var/run/wpa_supplicant
+        wpa_supplicant -B -i $IF -c "$CONF" -P /var/run/wpa_supplicant.$IF.pid
+        udhcpc -b -i $IF -p /var/run/udhcpc.$IF.pid -x hostname:"$(hostname)" >/dev/null
+        ;;
+    stop)
+        for p in udhcpc wpa_supplicant; do
+            [ -f /var/run/$p.$IF.pid ] && kill "$(cat /var/run/$p.$IF.pid)" 2>/dev/null
+            rm -f /var/run/$p.$IF.pid
+        done
+        ifconfig $IF down 2>/dev/null
+        ;;
+    restart)
+        $0 stop; sleep 1; $0 start
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart}"
+        exit 1
+        ;;
+esac
