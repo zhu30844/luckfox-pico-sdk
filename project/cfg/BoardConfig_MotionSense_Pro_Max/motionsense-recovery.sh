@@ -1,1 +1,1 @@
-../../app/motionsense/update/recovery.sh
+../../app/motionsense/onboard/update/recovery.sh

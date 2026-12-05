@@ -71,7 +71,7 @@ export RK_BUILD_APP_TO_OEM_PARTITION=y
 # recovery.img: a kernel and a busybox ramdisk that flash an update package
 export RK_ENABLE_RECOVERY=y
 export RK_RECOVERY_KERNEL_DEFCONFIG_FRAGMENT="rv1106-recovery.config"
-# A symlink to the app's update/recovery.sh; it flashes a package in /userdata
+# A symlink to the app's onboard/update/recovery.sh; it flashes a package in /userdata
 export RK_RECOVERY_LUNCH_SCRIPT=motionsense-recovery.sh
 
 # Everything below is off: this is a product image, not an evaluation one.
