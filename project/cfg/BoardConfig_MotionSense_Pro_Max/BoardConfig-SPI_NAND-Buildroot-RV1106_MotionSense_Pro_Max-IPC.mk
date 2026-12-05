@@ -34,7 +34,7 @@ export RK_KERNEL_DEFCONFIG_FRAGMENT=rv1106-vendor-storage.config
 #	PARTITION
 #################################################
 # Total 255MB of the 256MB SPI NAND. userdata takes the rest and holds the
-# update package. See Partitions in the app's docs/BUILD.md.
+# update package. See the app's docs/design/partitions.md.
 # boot, rootfs and oem sit between recovery and userdata, which must not move,
 # so an update could later resize those three against each other.
 # Nothing validates images against these sizes, so check after building.
