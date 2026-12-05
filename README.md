@@ -9,7 +9,7 @@ README follows unchanged below this section.
 
 | Path | What it is |
 |---|---|
-| `project/app/motionsense/` | The application (git submodule, nested one more level for media-server). Its `docs/BUILD.md` is the authoritative build and board reference. |
+| `project/app/motionsense/` | The application (git submodule, nested one more level for media-server). Its `docs/build/` is the authoritative build and board reference. |
 | `project/cfg/BoardConfig_MotionSense_Pro_Max/` | The board config: partition table, oem trimming, and the `overlay-motionsense` that ships the board file and the time zone. Not in the numbered `lunch` menu; pick it through `custom`. |
 | `sysdrv/source/kernel/arch/arm/boot/dts/rv1106g-motionsense-pro-max.dts` | Device tree. Includes the vendor Pro Max dtsi and overrides only the deltas. |
 | `sysdrv/tools/board/buildroot/motionsense_defconfig` | The buildroot config this board uses. `BR2_DL_DIR=dl/` and `BR2_CCACHE_DIR=.buildroot-ccache/` (both at the SDK root, both gitignored) are ours, not upstream defaults. |
@@ -17,7 +17,7 @@ README follows unchanged below this section.
 
 A handful of vendor files are modified in place because they are where build
 switches are read rather than declared; the list, and why each cannot be moved,
-is in [BUILD.md → Upstream deltas that cannot be moved](project/app/motionsense/docs/BUILD.md#upstream-deltas-that-cannot-be-moved).
+is in [upstream-deltas.md](project/app/motionsense/docs/build/upstream-deltas.md).
 For the full set of SDK changes: `git log 824b817f8..HEAD --grep=Bump --invert-grep`.
 
 **Build and flash**
