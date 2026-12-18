@@ -47,7 +47,8 @@ say so and give them the command; the folder is theirs to delete:
 rm -rf ~/.MotionSense-identity/codex/packages
 ```
 
-The next rebuild installs the program again. The rest of the folder is the
+The next start of the container installs the program again, since it
+installs what is missing. The rest of the folder is the
 logins and the conversations.
 
 ## Root-owned files
