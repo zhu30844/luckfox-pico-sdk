@@ -1,5 +1,7 @@
 # Notes for coding agents
 
+English | [简体中文](AGENTS_cn.md)
+
 Last edited: 2026-12-18
 
 Rules for an AI agent working in this SDK fork. `CLAUDE.md` imports this
