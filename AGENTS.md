@@ -1,9 +1,11 @@
 # Notes for coding agents
 
-Last edited: 2026-12-05
+Last edited: 2026-12-18
 
 Rules for an AI agent working in this SDK fork. `CLAUDE.md` imports this
-file, so every tool reads the same text.
+file, so every tool reads the same text. The skills are kept once too, in
+`.claude/skills/`: `.agents/skills`, where Codex looks for them, is a link
+to that folder.
 
 ## Where you are
 
