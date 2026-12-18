@@ -37,13 +37,15 @@ grep ' /workspaces/luckfox-pico-sdk ' /proc/self/mountinfo
   (`gh auth status` fails): ask the user to run `gh auth login` in a
   container terminal; it is interactive.
 - Claude Code and Codex, installed into `~/.local/bin` when the container
-  is created, Codex first. Their logins and conversations are in
-  `/home/dev/.claude` and `/home/dev/.codex`, bind-mounted from `claude` and
-  `codex` under the host's `~/.MotionSense-identity/`: apart from the
-  host's own, and kept across rebuilds. Codex keeps its program in that
-  folder too, in `packages`: its installer puts program and login under one
-  folder, so the program is on the host, about 500 MB a release and the
-  previous release kept. Not logged in: ask the user to run `claude` or
+  is created, Codex first, by `.devcontainer/install-agents.sh`. One failing
+  does not stop the other; if one is missing, run the script again. Their
+  logins and conversations are in `/home/dev/.claude` and `/home/dev/.codex`,
+  bind-mounted from `claude` and `codex` under the host's
+  `~/.MotionSense-identity/`: apart from the host's own, and kept across
+  rebuilds. Codex keeps its program in that folder too, in `packages`: its
+  installer puts program and login under one folder, so the program is on
+  the host, about 500 MB a release and the previous release kept. Not
+  logged in: ask the user to run `claude` or
   `codex login` in a container terminal.
 
 ## Hand to the user

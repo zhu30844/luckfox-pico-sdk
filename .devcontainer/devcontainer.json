@@ -104,8 +104,8 @@
     // Greeting: fixed parts on create, changing parts on start
     "postCreateCommand": {
         "path": "echo 'export PATH=$LF_TOOLCHAIN/bin:$PATH' >> ~/.bashrc",
-        // Codex, then Claude Code, in one entry: entries run in parallel
-        "agents": "curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh && curl -fsSL https://claude.ai/install.sh | bash && echo 'export PATH=$HOME/.local/bin:$PATH' >> ~/.bashrc",
+        // Codex, then Claude Code; dev-only, so not in the CI image
+        "agents": "bash .devcontainer/install-agents.sh",
         "motd": "bash .devcontainer/motd-gen.sh"
     },
     "postStartCommand": "bash .devcontainer/motd-gen.sh --start"
