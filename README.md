@@ -46,6 +46,22 @@ echo fs.inotify.max_user_watches=524288 | sudo tee /etc/sysctl.d/60-inotify.conf
 sudo sysctl --system
 ```
 
+The devcontainer keeps three folders on the host, under
+`~/.MotionSense-identity/`: `claude`, `codex` and `gh`. They hold the logins
+and the two agents' conversations, apart from the host's own, so that a
+rebuild loses neither. Codex's program is there as well, in `codex/packages`,
+because its installer puts the program and the login under one folder: about
+500 MB a release, with the previous release kept beside the current one.
+Removing the container or its image leaves all of it on the host. When Codex
+in the container is no longer wanted, clear the program by hand:
+
+```bash
+rm -rf ~/.MotionSense-identity/codex/packages
+```
+
+The next rebuild installs it again. Deleting `~/.MotionSense-identity` itself
+also deletes the logins and the conversations.
+
 ---
 
 ![luckfox](https://github.com/LuckfoxTECH/luckfox-pico/assets/144299491/cec5c4a5-22b9-4a9a-abb1-704b11651e88)

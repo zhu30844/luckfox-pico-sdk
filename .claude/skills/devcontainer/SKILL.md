@@ -41,7 +41,9 @@ grep ' /workspaces/luckfox-pico-sdk ' /proc/self/mountinfo
   `/home/dev/.claude` and `/home/dev/.codex`, bind-mounted from `claude` and
   `codex` under the host's `~/.MotionSense-identity/`: apart from the
   host's own, and kept across rebuilds. Codex keeps its program in that
-  folder too, about 500 MB. Not logged in: ask the user to run `claude` or
+  folder too, in `packages`: its installer puts program and login under one
+  folder, so the program is on the host, about 500 MB a release and the
+  previous release kept. Not logged in: ask the user to run `claude` or
   `codex login` in a container terminal.
 
 ## Hand to the user
@@ -55,6 +57,10 @@ around the container to do it yourself.
   `sudo chown -R "$(id -un):$(id -gn)" .` (list them first:
   `find /workspaces/luckfox-pico-sdk -user root`).
 - udev rules or group ids on the host.
+- Clearing Codex's program from the host:
+  `rm -rf ~/.MotionSense-identity/codex/packages`. Removing the container
+  does not remove it, and the next rebuild installs it again. Do not delete
+  it from inside: `~/.codex/packages` is the Codex that is running.
 - The board connecting back into the container (NFS, TFTP): needs
   `--network host` or a port mapping in `runArgs`, a `.devcontainer/` change
   plus a rebuild.

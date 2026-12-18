@@ -31,6 +31,25 @@ Run git on the host; it needs nothing from the container.
 Do not change the container's state to make a command work. Rebuilding it
 is the user's call (VS Code: Dev Containers: Rebuild Container).
 
+## What the container keeps on the host
+
+`~/.MotionSense-identity/` holds `claude`, `codex` and `gh`, bind-mounted
+into the container: the logins and the two agents' conversations, apart from
+the host's own, so that a rebuild keeps them. Codex's program is in
+`codex/packages` as well, because its installer puts program and login under
+one folder: about 500 MB a release, with the previous release kept.
+
+Removing the container or its image leaves the folder as it is. When the
+user no longer wants Codex in the container, or asks where the space went,
+say so and give them the command; the folder is theirs to delete:
+
+```bash
+rm -rf ~/.MotionSense-identity/codex/packages
+```
+
+The next rebuild installs the program again. The rest of the folder is the
+logins and the conversations.
+
 ## Root-owned files
 
 A container from before the switch to `dev` (`id -u` is 0 inside) writes
