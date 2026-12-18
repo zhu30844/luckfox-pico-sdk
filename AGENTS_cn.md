@@ -4,7 +4,7 @@
 
 最后编辑：2026-12-18
 
-AI 代理在这个 SDK fork 里干活要守的规矩。`CLAUDE.md` 引入的是英文那份，所以各家工具读到的是同一份文字。技能也只存一份，在 `.claude/skills/` 里：Codex 找技能的 `.agents/skills` 是指向这个目录的链接。
+AI 代理在这个 SDK fork 里干活要守的规矩。`CLAUDE.md` 引入的是英文那份，所以各家工具读到的是同一份文字。技能也只存一份，在 `.claude/skills/` 里。Codex 到 `.agents/skills` 里找技能，那里给每个技能放了一个链接，另有一个指向应用的 `path-references`：从这里启动的 Codex 不会进 submodule 里去找。新增技能时，在同一个改动里加上它的链接。
 
 ## 你在哪里
 

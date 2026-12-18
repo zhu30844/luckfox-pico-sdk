@@ -4,8 +4,10 @@ Last edited: 2026-12-18
 
 Rules for an AI agent working in this SDK fork. `CLAUDE.md` imports this
 file, so every tool reads the same text. The skills are kept once too, in
-`.claude/skills/`: `.agents/skills`, where Codex looks for them, is a link
-to that folder.
+`.claude/skills/`. Codex looks for them in `.agents/skills`, which holds a
+link to each, and one to the application's `path-references`: Codex
+started here does not look into the submodule. A new skill gets its link
+in the same change.
 
 ## Where you are
 
