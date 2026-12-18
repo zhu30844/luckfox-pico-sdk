@@ -104,9 +104,8 @@
     // Greeting: fixed parts on create, changing parts on start
     "postCreateCommand": {
         "path": "echo 'export PATH=$LF_TOOLCHAIN/bin:$PATH' >> ~/.bashrc",
-        // Codex, then Claude Code; dev-only, so not in the CI image
-        "agents": "bash .devcontainer/install-agents.sh",
         "motd": "bash .devcontainer/motd-gen.sh"
     },
-    "postStartCommand": "bash .devcontainer/motd-gen.sh --start"
+    // The agents last, and only what is missing; dev-only, so not in the CI image
+    "postStartCommand": "bash .devcontainer/motd-gen.sh --start; bash .devcontainer/install-agents.sh"
 }

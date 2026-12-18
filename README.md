@@ -59,8 +59,8 @@ in the container is no longer wanted, clear the program by hand:
 rm -rf ~/.MotionSense-identity/codex/packages
 ```
 
-The next rebuild installs it again. Deleting `~/.MotionSense-identity` itself
-also deletes the logins and the conversations.
+The container installs it again the next time it starts. Deleting
+`~/.MotionSense-identity` itself also deletes the logins and the conversations.
 
 ---
 

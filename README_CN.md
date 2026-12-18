@@ -51,7 +51,7 @@ devcontainer 在主机的 `~/.MotionSense-identity/` 下留有三个目录：`cl
 rm -rf ~/.MotionSense-identity/codex/packages
 ```
 
-下次重建容器时会重新安装。把 `~/.MotionSense-identity` 整个删掉，登录凭证和对话也会一起删除。
+容器下次启动时会重新安装。把 `~/.MotionSense-identity` 整个删掉，登录凭证和对话也会一起删除。
 
 ---
 
