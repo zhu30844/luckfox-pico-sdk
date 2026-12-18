@@ -31,10 +31,18 @@ grep ' /workspaces/luckfox-pico-sdk ' /proc/self/mountinfo
 - git, including push: SSH goes through the agent VS Code forwards.
 - gh (GitHub CLI, from a devcontainer feature, so not in the CI image).
   VS Code does not forward its token; the login lives in `GH_CONFIG_DIR`
-  (`/home/dev/.gh`, bind-mounted from the host's `~/.MotionSense-identity/gh`;
-  `/home/dev/.claude` comes from `~/.MotionSense-identity/claude`) and
-  survives rebuilds. Not logged in (`gh auth status` fails): ask the user to
-  run `gh auth login` in a container terminal; it is interactive.
+  (`/home/dev/.gh`, bind-mounted from the host's `~/.MotionSense-identity/gh`)
+  and survives rebuilds. The host's own `~/.config/gh` is not used: its
+  token usually sits in the host's keyring, not in the file. Not logged in
+  (`gh auth status` fails): ask the user to run `gh auth login` in a
+  container terminal; it is interactive.
+- Claude Code and Codex, installed into `~/.local/bin` when the container
+  is created, Codex first. Their logins and conversations are in
+  `/home/dev/.claude` and `/home/dev/.codex`, bind-mounted from `claude` and
+  `codex` under the host's `~/.MotionSense-identity/`: apart from the
+  host's own, and kept across rebuilds. Codex keeps its program in that
+  folder too, about 500 MB. Not logged in: ask the user to run `claude` or
+  `codex login` in a container terminal.
 
 ## Hand to the user
 
