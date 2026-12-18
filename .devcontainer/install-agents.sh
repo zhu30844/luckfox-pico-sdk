@@ -17,7 +17,7 @@ fi
 
 if [ ! -x ~/.local/bin/claude ]; then
     # Its installer downloads the program first and prints nothing meanwhile
-    echo "install-agents: downloading Claude Code. Nothing is shown until the download ends."
+    echo "install-agents: downloading Claude Code."
     curl -fsSL https://claude.ai/install.sh | bash ||
         failed="$failed ClaudeCode"
 fi
