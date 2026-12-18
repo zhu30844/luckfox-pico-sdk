@@ -42,6 +42,17 @@ echo fs.inotify.max_user_watches=524288 | sudo tee /etc/sysctl.d/60-inotify.conf
 sudo sysctl --system
 ```
 
+devcontainer 在主机的 `~/.MotionSense-identity/` 下留有三个目录：`claude`、`codex` 和 `gh`。里面是登录凭证
+和两个代理的对话，与主机自己的分开存放，所以重建容器时两样都不会丢。Codex 的程序本体也在这里，位于
+`codex/packages`，因为它的安装脚本把程序和登录凭证放在同一个目录下：每个版本约 500 MB，当前版本之外还会
+保留上一个版本。删除容器或镜像并不会删掉这些，它们都留在主机上。不再需要容器里的 Codex 时，手动清掉程序：
+
+```bash
+rm -rf ~/.MotionSense-identity/codex/packages
+```
+
+下次重建容器时会重新安装。把 `~/.MotionSense-identity` 整个删掉，登录凭证和对话也会一起删除。
+
 ---
 
 ![luckfox](https://github.com/LuckfoxTECH/luckfox-pico/assets/144299491/cec5c4a5-22b9-4a9a-abb1-704b11651e88)

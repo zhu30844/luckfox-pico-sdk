@@ -31,10 +31,22 @@ grep ' /workspaces/luckfox-pico-sdk ' /proc/self/mountinfo
 - git, including push: SSH goes through the agent VS Code forwards.
 - gh (GitHub CLI, from a devcontainer feature, so not in the CI image).
   VS Code does not forward its token; the login lives in `GH_CONFIG_DIR`
-  (`/home/dev/.gh`, bind-mounted from the host's `~/.MotionSense-identity/gh`;
-  `/home/dev/.claude` comes from `~/.MotionSense-identity/claude`) and
-  survives rebuilds. Not logged in (`gh auth status` fails): ask the user to
-  run `gh auth login` in a container terminal; it is interactive.
+  (`/home/dev/.gh`, bind-mounted from the host's `~/.MotionSense-identity/gh`)
+  and survives rebuilds. The host's own `~/.config/gh` is not used: its
+  token usually sits in the host's keyring, not in the file. Not logged in
+  (`gh auth status` fails): ask the user to run `gh auth login` in a
+  container terminal; it is interactive.
+- Claude Code and Codex, installed into `~/.local/bin` when the container
+  is created, Codex first, by `.devcontainer/install-agents.sh`. One failing
+  does not stop the other; if one is missing, run the script again. Their
+  logins and conversations are in `/home/dev/.claude` and `/home/dev/.codex`,
+  bind-mounted from `claude` and `codex` under the host's
+  `~/.MotionSense-identity/`: apart from the host's own, and kept across
+  rebuilds. Codex keeps its program in that folder too, in `packages`: its
+  installer puts program and login under one folder, so the program is on
+  the host, about 500 MB a release and the previous release kept. Not
+  logged in: ask the user to run `claude` or
+  `codex login` in a container terminal.
 
 ## Hand to the user
 
@@ -47,6 +59,10 @@ around the container to do it yourself.
   `sudo chown -R "$(id -un):$(id -gn)" .` (list them first:
   `find /workspaces/luckfox-pico-sdk -user root`).
 - udev rules or group ids on the host.
+- Clearing Codex's program from the host:
+  `rm -rf ~/.MotionSense-identity/codex/packages`. Removing the container
+  does not remove it, and the next rebuild installs it again. Do not delete
+  it from inside: `~/.codex/packages` is the Codex that is running.
 - The board connecting back into the container (NFS, TFTP): needs
   `--network host` or a port mapping in `runArgs`, a `.devcontainer/` change
   plus a rebuild.

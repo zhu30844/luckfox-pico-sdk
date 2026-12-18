@@ -80,15 +80,11 @@
     "runArgs": ["--privileged",
                 "-v","/dev:/dev"
             ],
-    // Keep the Claude Code and gh logins across rebuilds, both under one host
-    // dir. The host dirs are created first, as the host user: if a source
-    // were missing, Docker would create it as root. VS Code forwards the SSH
-    // agent but not gh's token, so gh needs its own dir; not the host's
-    // ~/.config/gh, whose token usually sits in the host keyring rather than
-    // in the file.
-    "initializeCommand": "mkdir -p \"${localEnv:HOME}/.MotionSense-identity/claude\" \"${localEnv:HOME}/.MotionSense-identity/gh\"",
+    // Logins kept across rebuilds; made first, or Docker creates them as root
+    "initializeCommand": "mkdir -p \"${localEnv:HOME}/.MotionSense-identity/claude\" \"${localEnv:HOME}/.MotionSense-identity/codex\" \"${localEnv:HOME}/.MotionSense-identity/gh\"",
     "mounts": [
         "source=${localEnv:HOME}/.MotionSense-identity/claude,target=/home/dev/.claude,type=bind",
+        "source=${localEnv:HOME}/.MotionSense-identity/codex,target=/home/dev/.codex,type=bind",
         "source=${localEnv:HOME}/.MotionSense-identity/gh,target=/home/dev/.gh,type=bind"
     ],
     // Paths are derived from ${containerWorkspaceFolder} so renaming the
@@ -108,8 +104,8 @@
     // Greeting: fixed parts on create, changing parts on start
     "postCreateCommand": {
         "path": "echo 'export PATH=$LF_TOOLCHAIN/bin:$PATH' >> ~/.bashrc",
-        // Claude Code CLI into ~/.local/bin; dev-only, so not in the CI image
-        "claude": "curl -fsSL https://claude.ai/install.sh | bash && echo 'export PATH=$HOME/.local/bin:$PATH' >> ~/.bashrc",
+        // Codex, then Claude Code; dev-only, so not in the CI image
+        "agents": "bash .devcontainer/install-agents.sh",
         "motd": "bash .devcontainer/motd-gen.sh"
     },
     "postStartCommand": "bash .devcontainer/motd-gen.sh --start"
