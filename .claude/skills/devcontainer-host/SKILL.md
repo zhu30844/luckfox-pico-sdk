@@ -9,15 +9,49 @@ The container bind-mounts this checkout at `/workspaces/luckfox-pico-sdk`
 and runs as `dev`, remapped to your uid/gid at start-up, so files it creates
 belong to you. Background: the devcontainer skill, "Why not root".
 
-## Running commands in the container
+## Starting the workspace without VS Code
 
-Find the container by the label VS Code puts on it, from the checkout root:
+From the SDK root, look for its running container:
 
 ```bash
 docker ps --filter "label=devcontainer.local_folder=$PWD" --format '{{.ID}}'
 ```
 
-Zero or several results: stop and ask which one is the active workspace.
+Reuse a single running container. If several match, ask which one to use.
+If none is running, start the workspace yourself with the Dev Container
+CLI. Check for it on the host first:
+
+```bash
+command -v devcontainer
+```
+
+If the command is missing or broken, check `~/.local/bin/devcontainer`
+and the VS Code Dev Containers extension's Linux launcher at
+`~/.config/Code/User/globalStorage/ms-vscode-remote.remote-containers/cli-bin/devcontainer`.
+Verify the executable with `--version`. If it is outside `PATH`, use its
+full path in the commands below. If no working CLI turns up, ask the
+user for its location or permission to install `@devcontainers/cli`.
+
+```bash
+devcontainer up --workspace-folder .
+```
+
+This starts a stopped container or creates one from
+`.devcontainer/devcontainer.json` and runs the workspace setup commands.
+Check the result before continuing. Leave rebuilding or replacing an
+existing container to the user.
+
+## Running commands in the container
+
+The CLI uses the configured remote user and workspace directory:
+
+```bash
+devcontainer exec --workspace-folder . id -un
+devcontainer exec --workspace-folder . project/app/motionsense/ms status
+```
+
+Expect `dev` from `id -un`. For a running container you can also use the
+ID from `docker ps` above, including when the CLI is unavailable.
 
 `docker exec` defaults to the image's user, root, not `remoteUser`. Always
 pass the user:
@@ -27,9 +61,6 @@ docker exec -u dev -w /workspaces/luckfox-pico-sdk <id> ./build.sh
 ```
 
 Run git on the host; it needs nothing from the container.
-
-Do not change the container's state to make a command work. Rebuilding it
-is the user's call (VS Code: Dev Containers: Rebuild Container).
 
 ## What the container keeps on the host
 
