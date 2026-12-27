@@ -786,7 +786,7 @@ isp_awbgain_config(struct rkisp_isp_params_vdev *params_vdev,
 	    !arg->gain0_green_r || !arg->gain0_green_b ||
 	    !arg->gain1_green_r || !arg->gain1_green_b ||
 	    !arg->gain2_green_r || !arg->gain2_green_b) {
-		dev_err(dev->dev, "awb gain is zero!\n");
+		dev_err(dev->dev, "awb0 gain is zero!\n");
 		return;
 	}
 
@@ -810,6 +810,12 @@ isp_awbgain_config(struct rkisp_isp_params_vdev *params_vdev,
 	isp3_param_write(params_vdev,
 			 ISP_PACK_2SHORT(arg->gain2_blue, arg->gain2_red),
 			 ISP3X_ISP_AWB_GAIN2_RB, id);
+
+	if (!arg->awb1_gain_gb && !arg->awb1_gain_gr &&
+	    !arg->awb1_gain_b && !arg->awb1_gain_r) {
+		dev_err_ratelimited(dev->dev, "awb1 gains are zero!\n");
+		return;
+	}
 
 	isp3_param_write(params_vdev,
 			 ISP_PACK_2SHORT(arg->awb1_gain_gb, arg->awb1_gain_gr),
